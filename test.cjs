@@ -16,7 +16,10 @@ const skills=filters+' Lux Skills '+header+
   ' Skills Skill order [Light] E [Spark] Q [Shield] W 95.00% 950 games Pick rate 62.00% Win rate [Light] E [Spark] Q [Shield] W 95.00% 950 games Pick rate 62.00% Win rate [Spark] Q [Light] E [Shield] W 5.00% 50 games Pick rate 55.00% Win rate All Skills Skill table '
 test('complete published snapshot',()=>{
   api.validate(snapshot)
-  assert.equal(api.ids.length,18)
+  assert.equal(api.ids.length,19)
+  assert.equal(snapshot.picks.Jax.role,'top')
+  assert.equal(snapshot.picks.Darius.role,'top')
+  assert.equal(api.url('Jax','skills'),'https://op.gg/lol/champions/jax/skills/top?tier=diamond_plus')
   assert.equal(api.url('Kaisa','items'),'https://op.gg/lol/champions/kaisa/items/adc?tier=diamond_plus')
 })
 test('retains early components and deduplicates repeated skill cards',()=>{
@@ -35,7 +38,7 @@ test('rejects wrong filters, partial tables and inconsistent counts',()=>{
   assert.throws(()=>tool.parse('Lux','16.24',items,skills.replace('16.24 Ranked','16.23 Ranked')))
 })
 test('no foreign or incomplete data',()=>{
-  for(const mutate of [d=>delete d.picks.Kayle,d=>d.picks.Hwei.win=11000,d=>d.scope='global/all',d=>d.picks.Lux.max[0].choice='333',d=>d.picks.Lux.core[0].choice[0]='<script>',d=>d.asOf='invalid',d=>d.picks.Lux.role='adc',d=>d.extra='arbitrary']){
+  for(const mutate of [d=>delete d.picks.Jax,d=>delete d.picks.Kayle,d=>d.picks.Hwei.win=11000,d=>d.scope='global/all',d=>d.picks.Lux.max[0].choice='333',d=>d.picks.Lux.core[0].choice[0]='<script>',d=>d.asOf='invalid',d=>d.picks.Lux.role='adc',d=>d.extra='arbitrary']){
     const sample=structuredClone(snapshot)
     mutate(sample)
     assert.throws(()=>api.validate(sample))

@@ -2,7 +2,7 @@
 // The reader in LaneBook uses this exact validator too. No HTML or links in the feed.
 const feedProtocol = (() => {
   const roster = {
-    Kayle:'top', Darius:'top', Kennen:'top', Camille:'top', Irelia:'top', Fiora:'top',
+    Kayle:'top', Jax:'top', Darius:'top', Kennen:'top', Camille:'top', Irelia:'top', Fiora:'top',
     Elise:'jungle', Kindred:'jungle', Ekko:'jungle', Graves:'jungle',
     Zeri:'adc', Draven:'adc', Corki:'adc', Kaisa:'adc',
     Velkoz:'mid', Lux:'mid', Hwei:'mid', AurelionSol:'mid'
