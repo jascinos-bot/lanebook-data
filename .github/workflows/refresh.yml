@@ -1,6 +1,8 @@
 name: LaneBook data
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '27 5 * * *'
 
 permissions:
   contents: write
