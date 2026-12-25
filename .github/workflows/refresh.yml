@@ -1,0 +1,31 @@
+name: LaneBook data
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: lanebook-data-main
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check the reader and the last snapshot
+        run: node --test test.cjs
+      - name: Collect public game stats
+        run: node refresh.cjs
+      - name: Verify the new snapshot
+        run: node --test test.cjs
+      - name: Publish only the validated JSON
+        run: |
+          git add -- latest.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh League statistics" -- latest.json
+          git push origin HEAD:main
