@@ -1,6 +1,6 @@
 # LaneBook data
 
-A small, public snapshot of League of Legends statistics for 19 champion and role combinations. The reader selects the active 16 on the device. This repository contains the data updater and aggregated statistics only. Keep the LaneBook HTML, its source archive and personal backups out of the repository.
+A small, public snapshot of League of Legends statistics for 21 champion and role combinations. The feed includes nine Top guides and four each for Jungle, Bot and Mid. The reader selects the active 16 on the device. This repository contains the data updater and aggregated statistics only. Keep the LaneBook HTML, its source archive and personal backups out of the repository.
 
 ## Data
 
