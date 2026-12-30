@@ -6,7 +6,7 @@ const api = require('./validate.cjs')
 const { check } = api
 const versions = 'https://ddragon.leagueoflegends.com/api/versions.json'
 const labels = {top:'Top', jungle:'Jungle', adc:'Bottom', mid:'Middle'}
-const display = {Kaisa:"Kai'Sa", Velkoz:"Vel'Koz", AurelionSol:'Aurelion Sol'}
+const display = {Kaisa:"Kai'Sa", Velkoz:"Vel'Koz", AurelionSol:'Aurelion Sol', MissFortune:'Miss Fortune'}
 const points = text => Math.round(Number(text)*100)
 const count = text => Number(text.replace(/,/g,''))
 function plain(raw){

@@ -4,7 +4,7 @@ const feedProtocol = (() => {
   const roster = {
     Vayne:'top', Quinn:'top', Kayle:'top', Jax:'top', Darius:'top', Kennen:'top', Camille:'top', Irelia:'top', Fiora:'top',
     Elise:'jungle', Kindred:'jungle', Ekko:'jungle', Graves:'jungle',
-    Zeri:'adc', Draven:'adc', Corki:'adc', Kaisa:'adc',
+    Zeri:'adc', Draven:'adc', Corki:'adc', Kaisa:'adc', Caitlyn:'adc', MissFortune:'adc',
     Velkoz:'mid', Lux:'mid', Hwei:'mid', AurelionSol:'mid'
   }
   const ids = Object.keys(roster)

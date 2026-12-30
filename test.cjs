@@ -16,7 +16,15 @@ const skills=filters+' Lux Skills '+header+
   ' Skills Skill order [Light] E [Spark] Q [Shield] W 95.00% 950 games Pick rate 62.00% Win rate [Light] E [Spark] Q [Shield] W 95.00% 950 games Pick rate 62.00% Win rate [Spark] Q [Light] E [Shield] W 5.00% 50 games Pick rate 55.00% Win rate All Skills Skill table '
 test('complete published snapshot',()=>{
   api.validate(snapshot)
-  assert.equal(api.ids.length,21)
+  assert.equal(api.ids.length,23)
+  const adc=['Caitlyn','Corki','Draven','Kaisa','MissFortune','Zeri']
+  assert.deepEqual(api.ids.filter(c=>api.roster[c]==='adc').sort(),adc)
+  for(const id of adc){
+    assert.equal(snapshot.picks[id].role,'adc')
+    for(const kind of ['items','skills']){
+      assert.equal(api.url(id,kind),'https://op.gg/lol/champions/'+id.toLowerCase()+'/'+kind+'/adc?tier=diamond_plus')
+    }
+  }
   for(const id of ['Vayne','Quinn','Kayle','Camille']){
     assert.equal(snapshot.picks[id].role,'top')
     assert.equal(api.url(id,'items'),'https://op.gg/lol/champions/'+id.toLowerCase()+'/items/top?tier=diamond_plus')
@@ -34,6 +42,22 @@ test('retains early components and deduplicates repeated skill cards',()=>{
   assert.equal(v.core[0].games,1200)
   assert.equal(v.boots[1].choice,'Strong Shoes')
   assert.deepEqual(v.max.map(o=>o.choice),['312','132'])
+})
+test('recognises both new Bottom display names and rejects the wrong pick or lane',()=>{
+  for(const [id,label] of [['Caitlyn','Caitlyn'],['MissFortune','Miss Fortune']]){
+    const bottom=s=>s.replace('Lux',label).replace('Middle','Bottom')
+    const row=tool.parse(id,'16.24',bottom(items),bottom(skills))
+    assert.equal(row.role,'adc')
+    assert.equal(row.max[0].choice,'312')
+    assert.throws(()=>tool.parse(id,'16.24',bottom(items),skills.replace('Lux',label)))
+    assert.throws(()=>tool.parse(id,'16.24',bottom(items).replace(label,'Draven'),bottom(skills)))
+    const missing=structuredClone(snapshot)
+    delete missing.picks[id]
+    assert.throws(()=>api.validate(missing))
+    const wrong=structuredClone(snapshot)
+    wrong.picks[id].role='mid'
+    assert.throws(()=>api.validate(wrong))
+  }
 })
 test('rejects wrong filters, partial tables and inconsistent counts',()=>{
   for(const invalid of [items.replace('Diamond+','Gold'),items.replace('Middle','Bottom'),items.replace('All Servers','Korea'),items.replace('Lux','Hwei'),items.replace('1,600','160'),items.replace('Core builds','Changed')]){

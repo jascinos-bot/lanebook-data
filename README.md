@@ -1,12 +1,12 @@
 # LaneBook data
 
-A small, public snapshot of League of Legends statistics for 21 champion and role combinations. The feed includes nine Top guides and four each for Jungle, Bot and Mid. The reader selects the active 16 on the device. This repository contains the data updater and aggregated statistics only. Keep the LaneBook HTML, its source archive and personal backups out of the repository.
+A small, public snapshot of League of Legends statistics for 23 champion and role combinations. It covers nine Top, six Bot, four Jungle and four Mid guides. The Bot picks are Caitlyn, Corki, Draven, Kai’Sa, Miss Fortune and Zeri. The reader selects the active 16 on the device. This repository contains the data updater and aggregated statistics only. Keep the LaneBook HTML, its source archive and personal backups out of the repository.
 
 ## Data
 
 - [OP.GG](https://op.gg/lol/champions) supplies overall win rate, listed core paths, boots and skill priorities for global Diamond+ ranked Solo/Duo. See [OP.GG’s data guidance](https://help.op.gg/hc/en-us/articles/31091405109401-Can-I-use-OP-GG-data).
 - [Riot Data Dragon](https://developer.riotgames.com/docs/lol#data-dragon) supplies the client patch used to check those pages. The local guide fetches the public Riot catalogues separately.
-- A row's `bp` gives pick rate in hundredths of one percent, `games` gives its listed count, and `win` gives the overall champion win rate in the same units. A core path includes any early component shown by OP.GG. A skill priority of `132` means Q, E, W. The tables can represent different subsets of games. Avoid mixing denominators or interpreting popularity as a higher chance of winning.
+- A row's `bp` gives pick rate in hundredths of one percent, `games` gives its listed count, and `win` gives the overall champion win rate in the same units. A core path includes any early component shown by OP.GG. A skill priority of `132` means max 1 first, then 3, then 2. The tables can represent different subsets of games. Avoid mixing denominators or interpreting popularity as a higher chance of winning.
 
 ## Refresh
 
@@ -20,7 +20,7 @@ To test locally with Node 22 or later, run `node --test test.cjs`. To request a 
 
 ## Guide for the next maintainer
 
-**Changing the four visible picks?** Use Settings → Top lane pool in the local LaneBook HTML for an existing reserve. For a permanent new guide, open Settings → Source ZIP for AI and read README.md, START-HERE.md and ADD-TOP.md there. The local app applies numbered changes in top/ through roster.js. It stores the active pool and personal notes on the device. Keep them private.
+**Changing the four visible picks?** Use the Top or Bot lane pool in LaneBook settings for an existing reserve. For a permanent new guide, open Settings → Source ZIP for AI and read README.md, START-HERE.md and the relevant role guide (BOT.md or ADD-TOP.md) there. The local app applies numbered changes in top/ through roster.js. It stores the active pool and personal notes on the device. Keep them private.
 
 **How the data reaches the app**
 
